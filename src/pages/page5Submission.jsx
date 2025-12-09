@@ -1,12 +1,12 @@
 // src/pages/Page5Submission.jsx
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useForm } from '../context/FormContext';
 import { supabase } from '../supabaseClient';
 import { uploadAllApplicationFiles } from '../utils/storageUploader';
 import './Page5Submission.css';
 
 function Page5Submission() {
-  const { state, reset, goPrev } = useForm();
+  const { state, reset, goPrev, goToStep } = useForm();
   const [submissionStatus, setSubmissionStatus] = useState('pending');
   const [errorMsg, setErrorMsg] = useState(null);
 
@@ -119,7 +119,7 @@ function Page5Submission() {
       await uploadAllApplicationFiles(newId, state);
 
       setSubmissionStatus('success');
-      reset();
+      // Don't reset immediately, let the progress page handle it
     } catch (error) {
       console.error('Submission failed:', error.message);
       let message = error.message;
@@ -144,19 +144,18 @@ function Page5Submission() {
   const formatArray = (arr) =>
     Array.isArray(arr) && arr.length > 0 ? arr.join(', ') : '-';
 
+  // Navigate to progress page after successful submission
+  useEffect(() => {
+    if (submissionStatus === 'success') {
+      goToStep(6);
+    }
+  }, [submissionStatus, goToStep]);
+
   if (submissionStatus === 'success') {
     return (
       <div className="page page--confirmation">
-        <h2 className="page-title">🎉 Application Complete!</h2>
-        <p>Your data and documents have been successfully saved for processing.</p>
-        <p style={{ marginTop: '1rem' }}>
-          <button
-            onClick={() => window.location.reload()}
-            className="btn btn-secondary"
-          >
-            Start New Application
-          </button>
-        </p>
+        <h2 className="page-title">🎉 Application Submitted!</h2>
+        <p>Redirecting to progress page...</p>
       </div>
     );
   }

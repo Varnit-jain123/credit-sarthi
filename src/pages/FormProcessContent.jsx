@@ -10,6 +10,7 @@ import Page3Background from '../pages/Page3Background';
 import Page4Household from '../pages/Page4Household';
 import Page5Submission from '../pages/page5Submission';
 import Page5BusinessLoan from '../pages/Page5BusinessLoan';
+import Page6FormProgress from '../pages/Page6FormProgress';
 
 const AppContent = () => {
   const { state, goNext, goPrev, goToStep } = useForm();
@@ -29,6 +30,8 @@ const AppContent = () => {
         return <Page5BusinessLoan goNext={goNext} goPrev={goPrev} goToStep={goToStep} />;
       case 5:
         return <Page5Submission goNext={goNext} goPrev={goPrev} goToStep={goToStep} />;
+      case 6:
+        return <Page6FormProgress />;
       default:
         return <Page1Eligibility goNext={goNext} goPrev={goPrev} goToStep={goToStep} />;
     }
@@ -43,9 +46,11 @@ const AppContent = () => {
         </div>
       </header>
 
-      <div className="stepper-container">
-        <Stepper />
-      </div>
+      {Number(state.currentStep) !== 6 && (
+        <div className="stepper-container">
+          <Stepper />
+        </div>
+      )}
 
       <div className="content-container">
         <FormCard>{renderPage()}</FormCard>

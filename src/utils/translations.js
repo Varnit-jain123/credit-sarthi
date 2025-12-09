@@ -316,6 +316,21 @@ export const translations = {
         }
       }
     },
+    // Form Progress Page
+    formProgress: {
+      title: "Your Form is Under Progress",
+      subtitle: "We have received your application successfully",
+      message: "Your application is being processed. Please check back after some time to see the status.",
+      whatNext: "What happens next?",
+      steps: [
+        "Your application has been submitted successfully",
+        "Our team is reviewing your documents and information",
+        "You will receive updates on your application status",
+        "Check back later to see the progress"
+      ],
+      goToHome: "Go to Home",
+      checkStatus: "Check Status Later"
+    },
     // Common
     common: {
       smartLendingPlatform: "Smart Lending Platform"
@@ -637,6 +652,21 @@ export const translations = {
           description: "संभावनाओं को सुधारने के लिए मार्गदर्शन प्राप्त करें"
         }
       }
+    },
+    // Form Progress Page
+    formProgress: {
+      title: "आपका फॉर्म प्रगति में है",
+      subtitle: "हमने आपका आवेदन सफलतापूर्वक प्राप्त कर लिया है",
+      message: "आपका आवेदन प्रसंस्करण में है। कृपया स्थिति देखने के लिए कुछ समय बाद वापस जांचें।",
+      whatNext: "अब क्या होगा?",
+      steps: [
+        "आपका आवेदन सफलतापूर्वक जमा कर दिया गया है",
+        "हमारी टीम आपके दस्तावेजों और जानकारी की समीक्षा कर रही है",
+        "आपको अपने आवेदन की स्थिति पर अपडेट प्राप्त होंगे",
+        "प्रगति देखने के लिए बाद में वापस जांचें"
+      ],
+      goToHome: "होम पर जाएं",
+      checkStatus: "बाद में स्थिति जांचें"
     },
     // Common
     common: {
